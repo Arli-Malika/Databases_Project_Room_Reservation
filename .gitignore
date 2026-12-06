@@ -1,0 +1,22 @@
+# Secrets and local settings
+.env
+*.env
+!.env.example
+
+# Backups: they can contain password hashes and personal data
+backup/dumps/
+*.dump
+*.backup
+full_cluster_backup.sql
+globals_*.sql
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
