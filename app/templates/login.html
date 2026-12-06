@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Sign in (demo)</h1>
+<p>Pick a user to see how roles change what the system allows.</p>
+<form method="post">
+  <select name="user_id">
+    {% for u in users %}
+      <option value="{{ u.user_id }}">{{ u.full_name }} - {{ u.role_name }}</option>
+    {% endfor %}
+  </select>
+  <button>Continue</button>
+</form>
+{% endblock %}

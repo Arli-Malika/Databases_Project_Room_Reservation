@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin dashboard</h1>
+
+<h2>Room load (GROUP BY, LEFT JOIN)</h2>
+<table>
+  <tr><th>Building</th><th>Room</th><th>Capacity</th><th>Bookings</th><th>Avg. fill, %</th></tr>
+  {% for r in room_load %}
+  <tr><td>{{ r.building_name }}</td><td>{{ r.room_number }}</td><td>{{ r.capacity }}</td>
+      <td>{{ r.bookings }}</td><td>{{ r.fill_percent if r.fill_percent is not none else '-' }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Most active users (window function RANK)</h2>
+<table>
+  <tr><th>Rank</th><th>User</th><th>Bookings</th></tr>
+  {% for u in top_users %}
+  <tr><td>{{ u.rank }}</td><td>{{ u.full_name }}</td><td>{{ u.bookings }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Peak time slots</h2>
+<table>
+  <tr><th>Slot</th><th>Bookings</th></tr>
+  {% for s in peak_slots %}
+  <tr><td>{{ s.start_time.strftime('%H:%M') }}-{{ s.end_time.strftime('%H:%M') }}</td><td>{{ s.bookings }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
