@@ -1,4 +1,4 @@
-# StudyRoom AUCA: University Study Room Reservation System
+# University Study Room Reservation System
 
 Final project, Databases course (PostgreSQL). A database for booking university study rooms, with time slots,
 room capacity and user roles, plus a small web application that shows the system working.
@@ -20,24 +20,13 @@ room capacity and user roles, plus a small web application that shows the system
 ## Repository structure
 
 ```
-sql/        numbered scripts, run in order in the pgAdmin Query Tool
+sql/        numbered scripts
 data/       CSV files for \copy
-backup/     backup.ps1, restore.ps1 (dumps are not committed)
+backup/     backup.ps1, restore.ps1
 app/        Flask web application
 docs/       concept, ER diagram, normalization, backup, SQL injection
-screenshots/ screenshots for the presentation
+screenshots/ screenshots of important commands being executed
 ```
-
-## Setup (Windows, PowerShell, PostgreSQL 18, pgAdmin 4)
-
-Get the project:
-
-```powershell
-git clone https://github.com/Arli-Malika/Databases_Project_Room_Reservation.git
-cd Databases_Project_Room_Reservation
-```
-
-Run the scripts in **pgAdmin Query Tool** (Open File, then F5) in this order:
 
 | # | Script | Where | Content |
 | --- | --- | --- | --- |
@@ -52,18 +41,6 @@ Run the scripts in **pgAdmin Query Tool** (Open File, then F5) in this order:
 | 9 | `sql/09_transactions.sql` | `study_rooms_db` | transaction demos |
 | 10 | `sql/10_indexing.sql` | `study_rooms_db` | indexing demo with EXPLAIN ANALYZE |
 | 11 | `sql/11_security_roles.sql` | `study_rooms_db` | least-privilege roles |
-
-Step 4 in PowerShell (from the project folder):
-
-```powershell
-psql -U postgres -d study_rooms_db -f sql/04_import_csv.sql
-```
-
-After step 11 set your own passwords in pgAdmin (never commit them):
-
-```sql
-ALTER ROLE app_user PASSWORD 'choose-your-own-password';
-```
 
 ## Run the web application
 
@@ -96,7 +73,7 @@ Open the "SQL injection demo" page. To show the data theft attack, restart the a
 .\backup\restore.ps1 -DumpFile .\backup\dumps\study_rooms_db_<time>.dump
 ```
 
-## Lab skills used
+## Lab 
 
 | Lab | Topic | Where in the project |
 | --- | --- | --- |
