@@ -43,8 +43,6 @@ facts about the equipment name live in `amenities`.
 | reservations | reservation_id | user_id, room_id, slot_id |
 | reservation_log | log_id | reservation_id |
 
-Every non-key column depends on the key, the whole key and nothing but the key (3NF).
-
 ## Deliberate decisions
 
 - `reservations.status` keeps cancelled bookings instead of deleting them, so the history and the audit log stay valid.
