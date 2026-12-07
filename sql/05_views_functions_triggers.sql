@@ -1,14 +1,8 @@
--- =====================================================================
--- 05_views_functions_triggers.sql
--- Project : StudyRoom AUCA
--- Labs    : 12-15 (views, functions, subqueries, CASE, EXISTS)
--- Run in  : pgAdmin Query Tool on study_rooms_db, after 02-04
--- Business rules live in the database, so every client (the web app, psql,
--- pgAdmin) is protected by the same checks.
--- =====================================================================
 
--- ---------------------------------------------------------------------
--- 1. TRIGGER: check_reservation_rules
+-- 05_views_functions_triggers.sql
+-- Labs    : 12-15 (views, functions, subqueries, CASE, EXISTS)
+
+-- 1. Trigger: check_reservation_rules
 --    Runs before a reservation becomes 'confirmed' and enforces:
 --      - the user is active
 --      - ROOM CAPACITY:  attendees <= rooms.capacity
@@ -18,7 +12,7 @@
 --      - the role's weekly booking limit
 --    (a double booking of the same room/date/slot is stopped separately by
 --     the partial unique index uq_room_date_slot_active)
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE FUNCTION check_reservation_rules()
 RETURNS TRIGGER AS $$
 DECLARE
@@ -35,8 +29,7 @@ DECLARE
     v_slot_end     TIME;
     v_week_count   INTEGER;
 BEGIN
-    -- Only confirmed bookings are checked. Cancelling or completing a
-    -- booking must always be possible.
+    -- Only confirmed bookings are checked. Cancelling or completing a booking must always be possible.
     IF NEW.status <> 'confirmed' THEN
         RETURN NEW;
     END IF;
@@ -137,9 +130,9 @@ CREATE TRIGGER trg_check_reservation_rules
     FOR EACH ROW
     EXECUTE FUNCTION check_reservation_rules();
 
--- ---------------------------------------------------------------------
--- 2. TRIGGER: log_reservation_change  (audit trail)
--- ---------------------------------------------------------------------
+
+-- 2. Trigger: log_reservation_change  (audit trail)
+
 CREATE OR REPLACE FUNCTION log_reservation_change()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -150,7 +143,7 @@ BEGIN
         INSERT INTO reservation_log (reservation_id, action, old_status, new_status)
         VALUES (NEW.reservation_id, NEW.status, OLD.status, NEW.status);
     END IF;
-    RETURN NULL;   -- AFTER trigger: return value is ignored
+    RETURN NULL;  
 END;
 $$ LANGUAGE plpgsql;
 
@@ -160,9 +153,9 @@ CREATE TRIGGER trg_log_reservation_change
     FOR EACH ROW
     EXECUTE FUNCTION log_reservation_change();
 
--- ---------------------------------------------------------------------
+
 -- 3. VIEW: v_reservation_details  (joins 5 tables, used by the app)
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE VIEW v_reservation_details AS
 SELECT  rs.reservation_id,
         rs.booking_date,
@@ -184,11 +177,10 @@ JOIN    rooms r       ON r.room_id     = rs.room_id
 JOIN    buildings b   ON b.building_id = r.building_id
 JOIN    time_slots ts ON ts.slot_id    = rs.slot_id;
 
--- ---------------------------------------------------------------------
+
 -- 4. FUNCTION: get_free_rooms(date, slot, min capacity, user)
---    Rooms free on a date+slot that hold enough people. If a user is given,
---    only rooms that user's role may book are returned.
--- ---------------------------------------------------------------------
+--    Rooms free on a date+slot that hold enough people. If a user is given, only rooms that user's role may book are returned.
+
 CREATE OR REPLACE FUNCTION get_free_rooms(
     p_date         DATE,
     p_slot_id      INTEGER,
@@ -213,7 +205,7 @@ BEGIN
       AND  r.capacity >= p_min_capacity
       AND  ts.start_time >= b.opens_at
       AND  ts.end_time   <= b.closes_at
-      AND  NOT EXISTS (                       -- nobody holds this room now
+      AND  NOT EXISTS (          -- nobody holds this room now
                SELECT 1
                FROM   reservations x
                WHERE  x.room_id      = r.room_id
@@ -229,9 +221,9 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql STABLE;
 
--- ---------------------------------------------------------------------
+
 -- 5. FUNCTION: book_room  (used by the app; the trigger checks all rules)
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE FUNCTION book_room(
     p_user_id   INTEGER,
     p_room_id   INTEGER,
@@ -252,10 +244,10 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- ---------------------------------------------------------------------
+
 -- 6. FUNCTION: cancel_reservation
 --    The owner or an admin may cancel a confirmed booking.
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE FUNCTION cancel_reservation(
     p_reservation_id INTEGER,
     p_user_id        INTEGER
@@ -288,10 +280,10 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- ---------------------------------------------------------------------
+
 -- 7. FUNCTION: complete_past_reservations
 --    Marks confirmed bookings whose date has passed as 'completed'.
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE FUNCTION complete_past_reservations()
 RETURNS INTEGER AS $$
 DECLARE
