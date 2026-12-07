@@ -1,13 +1,10 @@
--- =====================================================================
+
 -- 03_seed.sql
--- Project : StudyRoom AUCA
--- Lab     : 11 (basic data operations: INSERT)
--- Run in  : pgAdmin Query Tool on study_rooms_db, after 02_schema.sql
+-- Lab     : 11 (basic data operations)
 -- Loads reference data and rooms. Users and room_amenities come from CSV
 -- files in 04_import_csv.sql. Reservations come after the triggers
 -- (06_seed_reservations.sql) so that every booking is checked by the rules.
--- NOTE: role ids below rely on a freshly created schema (1 = student, ...).
--- =====================================================================
+
 
 INSERT INTO roles (role_name, role_level, max_weekly_bookings, max_days_ahead)
 VALUES
@@ -27,7 +24,7 @@ VALUES
     ('Computers'),
     ('Video conferencing');
 
--- Seven 80-minute slots with 15-minute breaks, like university lessons
+-- Seven 80-minute slots with 15-minute breaks
 INSERT INTO time_slots (start_time, end_time)
 VALUES
     ('08:00', '09:20'),
