@@ -1,12 +1,10 @@
--- =====================================================================
+
 -- 02_schema.sql
--- Project : StudyRoom AUCA - University Study Room Reservation System
+-- Project : University Study Room Reservation System
 -- Labs    : 6 (tables, types, constraints), 7 (primary keys),
 --           8 (foreign keys), 9 (design / normalization)
 -- Run in  : pgAdmin Query Tool, connected to study_rooms_db
--- =====================================================================
 
--- Clean re-run: drop in reverse dependency order
 DROP TABLE IF EXISTS reservation_log CASCADE;
 DROP TABLE IF EXISTS reservations    CASCADE;
 DROP TABLE IF EXISTS room_amenities  CASCADE;
@@ -17,11 +15,10 @@ DROP TABLE IF EXISTS buildings       CASCADE;
 DROP TABLE IF EXISTS users           CASCADE;
 DROP TABLE IF EXISTS roles           CASCADE;
 
--- ---------------------------------------------------------------------
+
 -- roles: user roles and the booking limits that come with each role
 -- role_level orders the roles (student < faculty < admin) so that a room
 -- can say "only this role or higher may book me".
--- ---------------------------------------------------------------------
 CREATE TABLE roles (
     role_id             SERIAL       PRIMARY KEY,
     role_name           VARCHAR(20)  NOT NULL UNIQUE,
@@ -30,9 +27,9 @@ CREATE TABLE roles (
     max_days_ahead      INTEGER      NOT NULL CHECK (max_days_ahead > 0)
 );
 
--- ---------------------------------------------------------------------
+
+
 -- users: students, faculty members and administrators
--- ---------------------------------------------------------------------
 CREATE TABLE users (
     user_id    SERIAL       PRIMARY KEY,
     role_id    INTEGER      NOT NULL REFERENCES roles (role_id),
@@ -44,9 +41,8 @@ CREATE TABLE users (
     CONSTRAINT chk_users_email CHECK (email LIKE '%_@_%._%')
 );
 
--- ---------------------------------------------------------------------
+
 -- buildings: university buildings with opening hours
--- ---------------------------------------------------------------------
 CREATE TABLE buildings (
     building_id   SERIAL       PRIMARY KEY,
     building_name VARCHAR(50)  NOT NULL UNIQUE,
@@ -55,10 +51,9 @@ CREATE TABLE buildings (
     CONSTRAINT chk_buildings_hours CHECK (closes_at > opens_at)
 );
 
--- ---------------------------------------------------------------------
+
 -- rooms: study rooms; capacity limits attendees, min_role_id limits who
--- may book the room (e.g. a seminar hall for faculty and admins only)
--- ---------------------------------------------------------------------
+-- may book the room (a seminar hall for faculty and admins only)
 CREATE TABLE rooms (
     room_id     SERIAL      PRIMARY KEY,
     building_id INTEGER     NOT NULL REFERENCES buildings (building_id)
@@ -73,10 +68,9 @@ CREATE TABLE rooms (
     CONSTRAINT uq_rooms_building_number UNIQUE (building_id, room_number)
 );
 
--- ---------------------------------------------------------------------
+
 -- amenities and room_amenities: many-to-many between rooms and equipment
 -- room_amenities uses a COMPOSITE primary key (lab 7)
--- ---------------------------------------------------------------------
 CREATE TABLE amenities (
     amenity_id   SERIAL      PRIMARY KEY,
     amenity_name VARCHAR(50) NOT NULL UNIQUE
@@ -91,9 +85,8 @@ CREATE TABLE room_amenities (
     PRIMARY KEY (room_id, amenity_id)
 );
 
--- ---------------------------------------------------------------------
+
 -- time_slots: the fixed grid of bookable periods in one day
--- ---------------------------------------------------------------------
 CREATE TABLE time_slots (
     slot_id    SERIAL PRIMARY KEY,
     start_time TIME   NOT NULL UNIQUE,
@@ -101,9 +94,8 @@ CREATE TABLE time_slots (
     CONSTRAINT chk_slot_times CHECK (end_time > start_time)
 );
 
--- ---------------------------------------------------------------------
+
 -- reservations: one row = one room, on one date, in one time slot
--- ---------------------------------------------------------------------
 CREATE TABLE reservations (
     reservation_id SERIAL      PRIMARY KEY,
     user_id        INTEGER     NOT NULL REFERENCES users (user_id),
@@ -117,7 +109,7 @@ CREATE TABLE reservations (
     created_at     TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- TIME SLOT LOGIC: a room can have only ONE confirmed booking per date+slot.
+-- time slot logic: a room can have only one confirmed booking per date+slot.
 -- It is a partial unique index, so cancelled bookings never block new ones.
 CREATE UNIQUE INDEX uq_room_date_slot_active
     ON reservations (room_id, booking_date, slot_id)
@@ -128,10 +120,9 @@ CREATE UNIQUE INDEX uq_user_date_slot_active
     ON reservations (user_id, booking_date, slot_id)
     WHERE status = 'confirmed';
 
--- ---------------------------------------------------------------------
+
 -- reservation_log: audit trail, filled automatically by a trigger
 -- (see 06_views_functions_triggers.sql)
--- ---------------------------------------------------------------------
 CREATE TABLE reservation_log (
     log_id         SERIAL      PRIMARY KEY,
     reservation_id INTEGER     NOT NULL REFERENCES reservations (reservation_id)
