@@ -1,8 +1,5 @@
 # Screenshots for the presentation
 
-Save screenshots here with a number and a short name (`NN_name.png`), in this order.
-They are used in the final slides.
-
 | File | What is on the screen | Slide topic |
 | --- | --- | --- |
 | `01_er_diagram.png` | ER diagram from pgAdmin ERD Tool | Database design |
@@ -26,4 +23,3 @@ They are used in the final slides.
 | `19_restore_check.png` | `restore.ps1`: row counts equal | Backup |
 | `20_github_repo.png` | the repository with commits | Result |
 
-Do not put passwords or personal data in screenshots.
