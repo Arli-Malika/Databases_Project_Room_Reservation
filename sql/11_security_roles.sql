@@ -1,17 +1,10 @@
--- =====================================================================
+
 -- 11_security_roles.sql
--- Project : StudyRoom AUCA
 -- Labs    : 3 (\du), 17 (roles are saved by pg_dumpall --globals-only)
 -- Purpose : least privilege. The web app must NOT connect as "postgres".
 --           It connects as app_user, which can do only what the app needs.
 --           This is also the second line of defence against SQL injection
 --           (see docs/sql_injection.md).
--- Run in  : pgAdmin Query Tool on study_rooms_db, as postgres.
--- NO PASSWORDS ARE STORED IN THIS REPOSITORY. After running the script,
--- set the passwords yourself, once, in pgAdmin (do not commit them):
---     ALTER ROLE app_user      PASSWORD 'choose-your-own-password';
---     ALTER ROLE report_reader PASSWORD 'choose-another-password';
--- =====================================================================
 
 -- Re-run safety: remove old roles together with their privileges
 DO $$
@@ -27,9 +20,8 @@ BEGIN
 END
 $$;
 
--- ---------------------------------------------------------------------
+
 -- app_user: used by the Flask application
--- ---------------------------------------------------------------------
 CREATE ROLE app_user LOGIN;
 
 GRANT CONNECT ON DATABASE study_rooms_db TO app_user;
@@ -58,18 +50,15 @@ GRANT EXECUTE ON FUNCTION get_free_rooms(DATE, INTEGER, INTEGER, INTEGER),
                           complete_past_reservations()
     TO app_user;
 
--- ---------------------------------------------------------------------
 -- report_reader: read-only access for reports and the admin dashboard
--- ---------------------------------------------------------------------
 CREATE ROLE report_reader LOGIN;
 
 GRANT CONNECT ON DATABASE study_rooms_db TO report_reader;
 GRANT USAGE   ON SCHEMA public TO report_reader;
 GRANT SELECT  ON ALL TABLES IN SCHEMA public TO report_reader;
 
--- ---------------------------------------------------------------------
--- Check (lab 3: \du in psql shows the roles too)
--- ---------------------------------------------------------------------
+
+-- Check (lab 3)
 SELECT rolname, rolcanlogin, rolsuper
 FROM   pg_roles
 WHERE  rolname IN ('app_user', 'report_reader', 'postgres');
