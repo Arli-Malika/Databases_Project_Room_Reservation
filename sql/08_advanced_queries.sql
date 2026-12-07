@@ -1,10 +1,7 @@
--- =====================================================================
+
 -- 08_advanced_queries.sql
--- Project : StudyRoom AUCA
 -- Labs    : 14 (joins), 15 (advanced querying), 12-13 (CTE, EXISTS,
 --           window functions)
--- Run in  : pgAdmin Query Tool on study_rooms_db, query by query.
--- =====================================================================
 
 -- A1. INNER JOIN: every confirmed booking with the people and place
 SELECT rs.booking_date, ts.start_time, ts.end_time,
