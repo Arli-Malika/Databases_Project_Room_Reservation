@@ -1,13 +1,11 @@
--- =====================================================================
+
 -- 06_seed_reservations.sql
--- Project : StudyRoom AUCA
--- Lab     : 11 (INSERT, UPDATE)
--- Run in  : pgAdmin Query Tool on study_rooms_db, after 05_...sql
+-- Lab     : 11
 -- Sample bookings use dates relative to today (CURRENT_DATE), so the demo
 -- data is always "recent" whenever the script is run.
 -- Future bookings go through the trigger: every rule is checked.
 -- Past bookings are inserted directly as 'completed' (history).
--- =====================================================================
+
 
 -- History: completed bookings in the past two weeks
 INSERT INTO reservations (user_id, room_id, slot_id, booking_date, attendees, purpose, status)
