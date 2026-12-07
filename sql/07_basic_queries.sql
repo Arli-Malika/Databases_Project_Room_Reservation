@@ -1,13 +1,10 @@
--- =====================================================================
+
 -- 07_basic_queries.sql
--- Project : StudyRoom AUCA
 -- Labs    : 4 (first query), 10 (structure), 11 (CRUD), 12 (querying),
 --           13 (aggregates)
--- Run in  : pgAdmin Query Tool on study_rooms_db. Run query by query
---           (select the text, press F5) and take screenshots.
--- =====================================================================
 
--- ---------- Lab 4 / 12: SELECT, WHERE, ORDER BY, LIMIT -----------------
+
+--  Lab 4 / 12: SELECT, WHERE, ORDER BY, LIMIT 
 
 -- Q1. All rooms, smallest first
 SELECT room_id, room_number, floor, capacity, room_type
@@ -52,7 +49,7 @@ LIMIT  5;
 -- Q8. Distinct room types in use (DISTINCT)
 SELECT DISTINCT room_type FROM rooms ORDER BY room_type;
 
--- ---------- Lab 12: CASE -------------------------------------------------
+--  Lab 12: CASE 
 
 -- Q9. Label rooms by size
 SELECT room_number,
@@ -65,7 +62,7 @@ SELECT room_number,
 FROM   rooms
 ORDER  BY capacity;
 
--- ---------- Lab 13: aggregates, GROUP BY, HAVING ------------------------
+-- Lab 13: aggregates, GROUP BY, HAVING 
 
 -- Q10. Reservations per status
 SELECT status, COUNT(*) AS total
@@ -96,7 +93,7 @@ SELECT SUM(attendees) AS total_attendees, COUNT(*) AS sessions
 FROM   reservations
 WHERE  status = 'completed';
 
--- ---------- Lab 11: INSERT / UPDATE / DELETE ----------------------------
+-- Lab 11: INSERT / UPDATE / DELETE 
 
 -- Q14. INSERT: a new equipment type
 INSERT INTO amenities (amenity_name) VALUES ('Printer');
@@ -114,7 +111,7 @@ DELETE FROM amenities WHERE amenity_name = 'Printer';
 -- Restore capacity so later demos match the screenshots
 UPDATE rooms SET capacity = 4 WHERE room_number = '101';
 
--- ---------- Lab 10: viewing structure (information_schema) --------------
+-- Lab 10: viewing structure (information_schema) 
 -- In psql also run:  \dt   \d reservations   \di   \dv   \df   \du
 
 -- Q18. Columns of the reservations table
