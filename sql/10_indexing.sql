@@ -1,11 +1,7 @@
--- =====================================================================
+
 -- 10_indexing.sql
--- Project : StudyRoom AUCA
 -- Lab     : 14 (indexes), 10 (viewing indexes)
--- Run in  : pgAdmin Query Tool on study_rooms_db, block by block.
--- The real tables are small, so the demo uses a copy-like table filled with
--- 300 000 generated rows. It is dropped at the end.
--- =====================================================================
+
 
 -- 1. Demo table with the same shape as reservations
 DROP TABLE IF EXISTS reservations_bench;
