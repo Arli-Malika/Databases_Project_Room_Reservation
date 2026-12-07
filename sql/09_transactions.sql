@@ -1,19 +1,10 @@
--- =====================================================================
--- 09_transactions.sql
--- Project : StudyRoom AUCA
--- Lab     : 16 (transactions, ACID, isolation levels, SAVEPOINT)
--- Run in  : pgAdmin Query Tool on study_rooms_db. Run each numbered block
---           separately (select the block, F5). Blocks 4 and 5 need TWO
---           Query Tool tabs (two sessions): open a second tab with the
---           "Query Tool" toolbar button on the same database.
--- Tip     : in pgAdmin keep the default auto-commit on; BEGIN ... COMMIT
---           still works as an explicit transaction.
--- =====================================================================
 
--- ---------------------------------------------------------------------
+-- 09_transactions.sql
+-- Lab     : 16 (transactions, ACID, isolation levels, SAVEPOINT)
+
 -- 1. ATOMICITY: all or nothing (COMMIT)
 --    Book two consecutive slots for a project work: both rows or none.
--- ---------------------------------------------------------------------
+
 BEGIN;
     SELECT book_room(5, 3, 4, CURRENT_DATE + 3, 6, 'Two-slot workshop, part 1');
     SELECT book_room(5, 3, 5, CURRENT_DATE + 3, 6, 'Two-slot workshop, part 2');
@@ -22,11 +13,9 @@ COMMIT;
 SELECT reservation_id, slot_id, purpose FROM reservations
 WHERE  purpose LIKE 'Two-slot workshop%' ORDER BY slot_id;
 
--- ---------------------------------------------------------------------
 -- 2. ATOMICITY: ROLLBACK when the second step breaks a rule
 --    Part 2 asks for 99 people: the trigger fails, so we ROLLBACK
 --    and part 1 disappears too.
--- ---------------------------------------------------------------------
 BEGIN;
     SELECT book_room(6, 4, 1, CURRENT_DATE + 2, 10, 'Big event, part 1');
     SELECT book_room(6, 4, 2, CURRENT_DATE + 2, 99, 'Big event, part 2');  -- ERROR
@@ -35,10 +24,9 @@ ROLLBACK;
 SELECT COUNT(*) AS should_be_zero
 FROM   reservations WHERE purpose LIKE 'Big event%';
 
--- ---------------------------------------------------------------------
+
 -- 3. SAVEPOINT: undo only a part of a transaction
 --    A student tries room 301 (faculty only), fails, and falls back to 202.
--- ---------------------------------------------------------------------
 BEGIN;
     SELECT book_room(7, 1, 6, CURRENT_DATE + 1, 3, 'Study group');   -- ok
 
@@ -53,7 +41,7 @@ SELECT reservation_id, room_id, slot_id, purpose
 FROM   reservations
 WHERE  user_id = 7 AND booking_date = CURRENT_DATE + 1;
 
--- ---------------------------------------------------------------------
+
 -- 4. ISOLATION / CONSISTENCY: two users fight for the same slot
 --    Needs TWO Query Tool tabs. Run the steps in the order A1, B1, A2, B2.
 --
@@ -96,17 +84,15 @@ WHERE  user_id = 7 AND booking_date = CURRENT_DATE + 1;
 --    would already show 15.
 -- ---------------------------------------------------------------------
 
--- ---------------------------------------------------------------------
+
 -- 6. Show the current isolation level and the transaction id
--- ---------------------------------------------------------------------
 SHOW transaction_isolation;
 
 BEGIN;
     SELECT txid_current() AS my_transaction_id;
 ROLLBACK;
 
--- ---------------------------------------------------------------------
 -- 7. DURABILITY: after COMMIT the data survives a restart or a restore
 --    (this is what the backup/restore demo in docs/backup_strategy.md and
 --    backup/ proves: the restored database contains the same bookings).
--- ---------------------------------------------------------------------
+
