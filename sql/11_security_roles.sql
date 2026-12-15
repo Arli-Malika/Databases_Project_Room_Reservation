@@ -1,10 +1,9 @@
 
 -- 11_security_roles.sql
 -- Labs    : 3 (\du), 17 (roles are saved by pg_dumpall --globals-only)
--- Purpose : least privilege. The web app must NOT connect as "postgres".
---           It connects as app_user, which can do only what the app needs.
---           This is also the second line of defence against SQL injection
---           (see docs/sql_injection.md).
+-- Purpose : least privilege. Nobody should work as "postgres".
+--           Daily work goes through app_user, which can do only what is needed.
+--           report_reader has read-only access for reports.
 
 -- Re-run safety: remove old roles together with their privileges
 DO $$
@@ -21,7 +20,7 @@ END
 $$;
 
 
--- app_user: used by the Flask application
+-- app_user: regular role for booking rooms
 CREATE ROLE app_user LOGIN;
 
 GRANT CONNECT ON DATABASE study_rooms_db TO app_user;
@@ -31,8 +30,8 @@ GRANT USAGE   ON SCHEMA public TO app_user;
 GRANT SELECT ON roles, buildings, rooms, amenities, room_amenities, time_slots
     TO app_user;
 
--- Users: only the columns the app needs. The email and student_id columns
--- stay hidden, so a stolen app_user connection cannot read them.
+-- Users: only the columns that are needed. The email and student_id columns
+-- stay hidden, so app_user cannot read them.
 GRANT SELECT (user_id, role_id, full_name, is_active) ON users TO app_user;
 
 -- Reservations: create and change them, never delete them
@@ -50,7 +49,7 @@ GRANT EXECUTE ON FUNCTION get_free_rooms(DATE, INTEGER, INTEGER, INTEGER),
                           complete_past_reservations()
     TO app_user;
 
--- report_reader: read-only access for reports and the admin dashboard
+-- report_reader: read-only access for reports
 CREATE ROLE report_reader LOGIN;
 
 GRANT CONNECT ON DATABASE study_rooms_db TO report_reader;

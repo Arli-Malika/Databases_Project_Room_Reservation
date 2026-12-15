@@ -1,4 +1,4 @@
-# Screenshots for the presentation
+﻿# Screenshots for the presentation
 
 | File | What is on the screen | Slide topic |
 | --- | --- | --- |
@@ -14,11 +14,6 @@
 | `10_transaction_two_sessions.png` | two Query Tool tabs: second session waits and then fails | Transactions |
 | `11_explain_before.png` | `EXPLAIN ANALYZE` with Seq Scan | Indexing |
 | `12_explain_after.png` | `EXPLAIN ANALYZE` with Index/Bitmap Scan | Indexing |
-| `13_app_search.png` | web app: search for a free room | Demo |
-| `14_app_booking_error.png` | web app: error message from the database trigger | Demo |
-| `15_app_dashboard.png` | web app: admin dashboard | Demo |
-| `16_sqli_attack.png` | SQL injection demo, vulnerable side leaking data | Security |
-| `17_sqli_blocked.png` | the same input blocked (safe version / permission denied) | Security |
 | `18_backup.png` | `backup.ps1` output and files in `backup\dumps` | Backup |
 | `19_restore_check.png` | `restore.ps1`: row counts equal | Backup |
 | `20_github_repo.png` | the repository with commits | Result |

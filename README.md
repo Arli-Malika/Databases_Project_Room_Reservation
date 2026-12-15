@@ -1,15 +1,43 @@
 # University Study Room Reservation System
 
-Final project, Databases course (PostgreSQL). A database for booking university study rooms, with time slots,
-room capacity and user roles, plus a small web application that shows the system working.
+Final project, Databases course (COM-213, Fall 2026), American University of Central Asia.
+
+Author: AM
+Database: PostgreSQL 18
+Tools: PostgreSQL, pgAdmin 4 (Query Tool, ERD Tool), psql, Git, GitHub
+
+## 1. Project Overview
+
+A database for booking university study rooms, with time slots, room capacity and user roles.
+
+Students and teachers find a free room for a date, a time slot and a group size. The database itself refuses wrong bookings: a taken slot, too many people, a role without access to the room, a weekly limit. Every change to a booking is kept in an audit log.
+
+The project focuses on database design, data integrity, SQL queries, transactions, indexing, security roles, and backup and recovery. It is a database implementation, not a web application.
 
 * Concept: [docs/concept.md](docs/concept.md)
 * ER diagram: `docs/er_diagram.png` (made with the pgAdmin ERD Tool)
+* Data dictionary: [docs/data_dictionary.md](docs/data_dictionary.md)
 * Normalization (1NF to 3NF): [docs/normalization.md](docs/normalization.md)
 * Backup and recovery: [docs/backup_strategy.md](docs/backup_strategy.md)
-* SQL injection demo and protection: [docs/sql_injection.md](docs/sql_injection.md)
+* Oracle Academy certificates: [oracle_certificates/](oracle_certificates/README.md)
 
-## What the database enforces
+## 2. Database Architecture
+
+The database contains nine tables.
+
+| Table | Description |
+| --- | --- |
+| `roles` | User roles with booking limits and a level |
+| `users` | Students, faculty members and administrators |
+| `buildings` | University buildings with opening hours |
+| `rooms` | Study rooms with capacity, type and the minimum role allowed to book |
+| `amenities` | Room equipment |
+| `room_amenities` | Many-to-many link between rooms and equipment |
+| `time_slots` | Fixed grid of bookable periods in one day |
+| `reservations` | One room, one date, one time slot |
+| `reservation_log` | Audit trail filled automatically by a trigger |
+
+## 3. What the database enforces
 
 | Requirement | Implementation |
 | --- | --- |
@@ -17,15 +45,15 @@ room capacity and user roles, plus a small web application that shows the system
 | Room capacity | `rooms.capacity` + trigger `check_reservation_rules` |
 | User roles | table `roles` (limits, level), `rooms.min_role_id`, PostgreSQL roles `app_user` / `report_reader` |
 
-## Repository structure
+## 4. Repository Structure
 
 ```
-sql/        numbered scripts
-data/       CSV files for \copy
-backup/     backup.ps1, restore.ps1
-app/        Flask web application
-docs/       concept, ER diagram, normalization, backup, SQL injection
-screenshots/ screenshots of important commands being executed
+sql/            numbered scripts
+data/           CSV files for \copy
+backup/         backup.ps1, restore.ps1
+docs/           concept, ER diagram, normalization, backup
+screenshots/    screenshots of important commands being executed
+oracle_certificates/   Oracle Academy certificates and course hours
 ```
 
 | # | Script | Where | Content |
@@ -42,38 +70,22 @@ screenshots/ screenshots of important commands being executed
 | 10 | `sql/10_indexing.sql` | `study_rooms_db` | indexing demo with EXPLAIN ANALYZE |
 | 11 | `sql/11_security_roles.sql` | `study_rooms_db` | least-privilege roles |
 
-## Run the web application
+Run the scripts in this order. Do not rerun the schema and seed scripts against a populated database.
 
-```powershell
-cd app
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:DB_USER = "app_user"
-$env:DB_PASSWORD = Read-Host "app_user password"
-python app.py
-```
-
-Open http://127.0.0.1:5000. Pick a user on the first page (a student, a teacher or the admin).
-
-### SQL injection demo
-
-```powershell
-$env:DEMO_VULNERABLE = "1"
-python app.py
-```
-
-Open the "SQL injection demo" page. To show the data theft attack, restart the app with `$env:DB_USER = "postgres"`
-(the insecure setup), then again with `app_user` (the protected setup). Details: [docs/sql_injection.md](docs/sql_injection.md).
-
-## Backup and restore
+## 5. Backup and restore
 
 ```powershell
 .\backup\backup.ps1
 .\backup\restore.ps1 -DumpFile .\backup\dumps\study_rooms_db_<time>.dump
 ```
 
-## Lab 
+Dumps and role files are never committed to GitHub. Details: [docs/backup_strategy.md](docs/backup_strategy.md).
+
+## 6. Oracle Academy certificates
+
+Completed Oracle Academy courses, with Completed and Duration screenshots, are in [oracle_certificates/](oracle_certificates/README.md). Total: 19h 40m.
+
+## 7. Laboratory topics used
 
 | Lab | Topic | Where in the project |
 | --- | --- | --- |
@@ -88,8 +100,8 @@ Open the "SQL injection demo" page. To show the data theft attack, restart the a
 | 9 | Design and normalization | `docs/normalization.md`, ER diagram |
 | 10 | Viewing structure | `07_basic_queries.sql` (information_schema), `\d` |
 | 11 | Basic data operations | `03_seed.sql`, `06_seed_reservations.sql`, INSERT/UPDATE/DELETE, `\copy` |
-| 12 | Querying data | WHERE, LIKE/ILIKE, CASE, EXISTS, CTE in queries and in the app |
-| 13 | Aggregate functions | GROUP BY, HAVING, window functions, admin dashboard |
+| 12 | Querying data | WHERE, LIKE/ILIKE, CASE, EXISTS, CTE |
+| 13 | Aggregate functions | GROUP BY, HAVING, window functions |
 | 14 | Joining tables | JOINs in `08_advanced_queries.sql`, `v_reservation_details`; indexes in `10_indexing.sql` |
 | 15 | Advanced querying | subqueries, views, functions, triggers |
 | 16 | Transactions and ACID | `09_transactions.sql` (COMMIT, ROLLBACK, SAVEPOINT, isolation) |
