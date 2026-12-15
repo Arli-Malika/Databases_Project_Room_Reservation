@@ -22,7 +22,7 @@
 2. `pg_restore -d <new_db> --no-owner --no-privileges <dump>`.
 3. Recreate roles from `globals_*.sql` if the whole server was lost, then set passwords again.
 4. Verify: compare row counts of `users`, `rooms`, `reservations`, `reservation_log` with the original or with the last known numbers.
-5. Switch the application to the restored database.
+5. Use the restored database from now on.
 
 `backup\restore.ps1` automates steps 1, 2 and 4 and prints both counts side by side.
 
