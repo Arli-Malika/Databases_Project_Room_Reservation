@@ -23,4 +23,6 @@ Screenshots of the important steps, in the order of the project.
 | `16_index_date_after.png` | EXPLAIN ANALYZE by date: Bitmap Index Scan, 1.202 ms | Indexing |
 | `16_index_composite_before.png` | room + date + slot with the date index only, 1.475 ms | Indexing |
 | `16_index_composite_after.png` | room + date + slot with the composite index, 0.123 ms | Indexing |
+| `21_sqli_attack1.png` | SQL injection attack 1: vulnerable query shows other users bookings, safe query returns 0 rows | SQL injection |
+| `21_sqli_attack2.png` | SQL injection attack 2: UNION attack blocked by permission denied, safe query returns 0 rows | SQL injection |
 
