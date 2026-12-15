@@ -72,8 +72,6 @@ oracle_certificates/   Oracle Academy certificates and course hours
 | 10 | `sql/10_indexing.sql` | `study_rooms_db` | indexing demo with EXPLAIN ANALYZE |
 | 11 | `sql/11_security_roles.sql` | `study_rooms_db` | least-privilege roles |
 
-Run the scripts in this order. Do not rerun the schema and seed scripts against a populated database.
-
 ## 5. Backup and restore
 
 ```powershell
@@ -83,11 +81,18 @@ Run the scripts in this order. Do not rerun the schema and seed scripts against 
 
 Dumps and role files are never committed to GitHub. Details: [docs/backup_strategy.md](docs/backup_strategy.md).
 
-## 6. Oracle Academy certificates
+## 6. Indexing and Performance
+| Query | Before index | After index | Plan change |
+| --- | --- | --- | --- |
+| booking_date = '2026-03-15' (300 000 rows) | 89.747 ms | 1.202 ms | Parallel Seq Scan -> Bitmap Index Scan (idx_bench_booking_date) |
+| room_id + booking_date + slot_id | 1.475 ms | 0.123 ms | Bitmap Scan on date index with filter -> Bitmap Index Scan (idx_bench_room_date_slot) |
+
+
+## 7. Oracle Academy certificates
 
 Completed Oracle Academy courses, with Completed and Duration screenshots, are in [oracle_certificates/](oracle_certificates/README.md). Total: 19h 40m.
 
-## 7. Laboratory topics used
+## 8. Laboratory topics
 
 | Lab | Topic | Where in the project |
 | --- | --- | --- |
