@@ -2,11 +2,11 @@
 
 Final project, Databases course (COM-213, Fall 2026), American University of Central Asia.
 
-Author: Malika Arli 
-Email:am12527@auca.kg
-Course: Database, COM-213, Fall 2026
-Database: PostgreSQL 18
-Tools: PostgreSQL, pgAdmin 4 (Query Tool, ERD Tool), psql, Git, GitHub
+* Author: Malika Arli 
+* Email:am12527@auca.kg
+* Course: Database, COM-213, Fall 2026
+* Database: PostgreSQL 18
+* Tools: PostgreSQL, pgAdmin 4 (Query Tool, ERD Tool), psql, Git, GitHub
 
 ## 1. Project Overview
 
