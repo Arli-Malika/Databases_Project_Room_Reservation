@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>SQL injection demo</h1>
+<p>Search your bookings by purpose. The same input goes to two versions of the code.
+   The app is connected to the database as <strong>{{ db_user }}</strong>.</p>
+<form method="post" class="inline">
+  <input type="text" name="q" value="{{ text }}" size="60" placeholder="e.g. exam">
+  <button>Search</button>
+</form>
+<p class="hint">Attack 1: <code>zzz' OR 1=1 --</code> &nbsp; shows other people's bookings.<br>
+   Attack 2: <code>zzz' UNION SELECT user_id, email, student_id, 'x' FROM users --</code> &nbsp; tries to steal emails.</p>
+
+<div class="two-cols">
+  {% for mode, title in (('vulnerable', 'Vulnerable version (string concatenation)'),
+                         ('safe', 'Safe version (parameterised query)')) %}
+  <section class="{{ mode }}">
+    <h2>{{ title }}</h2>
+    {% set r = result[mode] %}
+    {% if r %}
+      {% if r.sql %}<pre>{{ r.sql }}</pre>{% endif %}
+      {% if r.error %}<div class="flash error">{{ r.error }}</div>{% endif %}
+      {% if r.rows %}
+      <table>
+        <tr>{% for key in r.rows[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr>
+        {% for row in r.rows %}
+        <tr>{% for value in row.values() %}<td>{{ value }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </table>
+      <p>{{ r.rows|length }} row(s)</p>
+      {% elif not r.error %}<p>0 rows</p>{% endif %}
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

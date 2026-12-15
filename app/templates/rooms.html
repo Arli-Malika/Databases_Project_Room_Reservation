@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Find a free room</h1>
+<form method="get" class="inline">
+  <label>Date <input type="date" name="date" value="{{ chosen_date }}"></label>
+  <label>Time slot
+    <select name="slot_id">
+      <option value="">choose...</option>
+      {% for s in slots %}
+        <option value="{{ s.slot_id }}" {% if s.slot_id == slot_id %}selected{% endif %}>
+          {{ s.start_time.strftime('%H:%M') }} - {{ s.end_time.strftime('%H:%M') }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Min. people <input type="number" name="capacity" min="1" value="{{ min_capacity }}"></label>
+  <button>Search</button>
+</form>
+
+{% if slot_id %}
+  {% if free_rooms %}
+  <table>
+    <tr><th>Building</th><th>Room</th><th>Type</th><th>Capacity</th><th>Book</th></tr>
+    {% for r in free_rooms %}
+    <tr>
+      <td>{{ r.building_name }}</td><td>{{ r.room_number }}</td>
+      <td>{{ r.room_type }}</td><td>{{ r.capacity }}</td>
+      <td>
+        <form method="post" action="{{ url_for('book') }}" class="inline">
+          <input type="hidden" name="room_id" value="{{ r.room_id }}">
+          <input type="hidden" name="slot_id" value="{{ slot_id }}">
+          <input type="hidden" name="date" value="{{ chosen_date }}">
+          <input type="number" name="attendees" min="1" value="{{ min_capacity }}" title="attendees">
+          <input type="text" name="purpose" placeholder="purpose">
+          <button>Book</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="hint">Try entering more attendees than the capacity: the database refuses.</p>
+  {% else %}
+    <p>No free rooms for these conditions.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

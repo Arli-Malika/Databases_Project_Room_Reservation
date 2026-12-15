@@ -1,0 +1,24 @@
+body { font-family: Segoe UI, Arial, sans-serif; margin: 0; color: #1f2933; background: #f5f7fa; }
+header { display: flex; gap: 24px; align-items: center; padding: 12px 24px; background: #12355b; color: #fff; }
+header a { color: #cfe3ff; text-decoration: none; margin-right: 12px; }
+header .brand { font-weight: 700; font-size: 18px; }
+header .who { margin-left: auto; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 24px; }
+h1 { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; background: #fff; margin: 12px 0; }
+th, td { border: 1px solid #d9e0e8; padding: 8px 10px; text-align: left; font-size: 14px; }
+th { background: #e8eef5; }
+form.inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+input, select, button { padding: 7px 10px; font-size: 14px; }
+button { background: #12355b; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button.secondary { background: #8a4b4b; }
+.flash { padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+.flash.ok { background: #dff5e1; border: 1px solid #8cc99a; }
+.flash.error { background: #fde4e4; border: 1px solid #e29a9a; }
+.hint { color: #52606d; font-size: 13px; }
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.tag.confirmed { background: #dff5e1; } .tag.cancelled { background: #fde4e4; } .tag.completed { background: #e3e8ef; }
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two-cols section { background: #fff; padding: 12px 16px; border-radius: 6px; border-top: 4px solid #ccc; }
+.two-cols .vulnerable { border-top-color: #c0392b; } .two-cols .safe { border-top-color: #2e8b57; }
+pre { white-space: pre-wrap; background: #f0f3f7; padding: 8px; font-size: 12px; }
