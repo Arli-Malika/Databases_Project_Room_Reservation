@@ -108,7 +108,7 @@ Start the application with `$env:DEMO_VULNERABLE = "1"` before `python app.py`, 
 
 ## 8. Oracle Academy certificates
 
-Completed Oracle Academy courses, with Completed and Duration screenshots, are in [oracle_certificates/](oracle_certificates/README.md). Total: 19h 40m.
+Completed Oracle Academy courses, with Completed and Duration screenshots, are in [oracle_certificates/](oracle_certificates/README.md).
 
 ## 9. Laboratory topics
 
