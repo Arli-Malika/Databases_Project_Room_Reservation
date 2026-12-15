@@ -122,7 +122,7 @@ CREATE UNIQUE INDEX uq_user_date_slot_active
 
 
 -- reservation_log: audit trail, filled automatically by a trigger
--- (see 06_views_functions_triggers.sql)
+-- (see 05_views_functions_triggers.sql)
 CREATE TABLE reservation_log (
     log_id         SERIAL      PRIMARY KEY,
     reservation_id INTEGER     NOT NULL REFERENCES reservations (reservation_id)
